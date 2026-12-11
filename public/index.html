@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petalry – Fresh flowers, delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="loader" id="loader"><span>🌸</span></div>
+<canvas id="confetti"></canvas>
+<canvas id="petals"></canvas>
+<header class="nav">
+  <a class="logo" href="#">Petalry</a>
+  <nav><a href="#shop">Shop</a><a href="#" id="ordersLink" hidden>My orders</a><a href="#" id="adminLink" hidden>Admin</a></nav>
+  <div class="nav-r"><button class="burger" id="burger" aria-label="Menu">☰</button><button class="ghost" id="authBtn">Log in</button><button class="cart-btn" id="cartBtn">Cart <b id="cartCount">0</b></button></div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-txt">
+      <h1>Flowers that arrive<br>before the feeling fades.</h1>
+      <p>Hand-tied bouquets and potted blooms, packed fresh each morning.</p>
+      <a href="#shop" class="btn">Shop new in</a>
+    </div>
+    <div class="blob"><span class="bloom">🌸</span><span class="mini m1">🌷</span><span class="mini m2">🌼</span><span class="mini m3">🌹</span></div>
+  </section>
+  <section class="perks"><div>🚚 Same-day delivery</div><div>🌿 Picked this morning</div><div>💌 Free handwritten card</div><div>⭐ 4.9 from 2,000+ reviews</div></section>
+  <div class="marquee"><div class="track"><span>🌷 Fresh daily &nbsp; 🌸 Same-day delivery &nbsp; 🌹 Handwritten cards &nbsp; 🌼 Eco wrapping &nbsp; 🌻 Gifts &amp; bouquets &nbsp;</span><span>🌷 Fresh daily &nbsp; 🌸 Same-day delivery &nbsp; 🌹 Handwritten cards &nbsp; 🌼 Eco wrapping &nbsp; 🌻 Gifts &amp; bouquets &nbsp;</span></div></div>
+  <section class="stats reveal"><div><b data-n="2000">0</b><span>Happy customers</span></div><div><b data-n="48">0</b><span>Flower types</span></div><div><b data-n="12">0</b><span>Cities delivered</span></div></section>
+  <section id="shop" class="shop">
+    <div class="shop-head"><h2>Featured products</h2>
+      <input id="search" placeholder="Search flowers…">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<main id="ordersView" hidden><section class="panel"><h2>My orders</h2><div id="ordersList"></div></section></main>
+<main id="adminView" hidden><section class="panel"><h2>Admin dashboard</h2>
+  <form id="pForm" class="pform">
+    <input name="name" placeholder="Name" required><input name="price" type="number" placeholder="Price ₹" required>
+    <input name="stock" type="number" placeholder="Stock" required><input name="emoji" placeholder="Emoji 🌺" required>
+    <select name="category"><option>Bouquets</option><option>Potted</option><option>Gifts</option></select>
+    <input name="description" placeholder="Description" required><button class="btn">Add product</button>
+  </form>
+  <h3>Products</h3><div id="adminProducts"></div><h3>All orders</h3><div id="adminOrders"></div></section></main>
+
+<aside class="drawer" id="drawer"><div class="drawer-h"><h3>Your cart</h3><button class="x" data-close>✕</button></div>
+  <div id="cartItems"></div>
+  <div class="drawer-f"><div class="tot"><span>Total</span><b id="cartTotal">₹0</b></div>
+  <textarea id="address" placeholder="Delivery address"></textarea>
+  <select id="partner"><option>Petalry Express</option><option>Zomato</option><option>Amazon</option><option>Flipkart</option></select>
+  <div class="pay"><label><input type="radio" name="pay" value="COD" checked> Cash on delivery</label><label><input type="radio" name="pay" value="UPI"> UPI</label><label><input type="radio" name="pay" value="Card"> Card</label></div>
+  <input id="upi" placeholder="UPI ID (name@upi)" hidden>
+  <div id="cardBox" hidden><input id="cardNo" placeholder="Card number (demo)" maxlength="19" inputmode="numeric"><div class="two"><input placeholder="MM/YY" maxlength="5"><input placeholder="CVV" maxlength="3" type="password"></div></div><button class="btn wide" id="checkout">Place order</button></div></aside>
+
+<div class="modal" id="authModal"><form class="card" id="authForm">
+  <button type="button" class="x" data-close>✕</button><h3 id="authTitle">Welcome back</h3>
+  <input name="name" id="nameField" placeholder="Your name" hidden><input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password (6+ characters)" required>
+  <button class="btn wide">Continue</button><p class="sw"><a href="#" id="switchAuth">New here? Create an account</a></p></form></div>
+<div class="modal" id="pModal"><div class="card pm"><button class="x" data-close>✕</button><div class="pm-img" id="pmImg"></div>
+  <h3 id="pmName"></h3><p id="pmDesc"></p><div class="prow"><b id="pmPrice"></b><small id="pmStock"></small></div><button class="btn wide" id="pmAdd">Add to cart</button></div></div>
+<div class="scrim" id="scrim"></div><div id="toast"></div>
+<script src="app.js"></script></body></html>
